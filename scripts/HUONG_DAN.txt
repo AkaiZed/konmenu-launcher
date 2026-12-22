@@ -5,7 +5,9 @@ CÀI ĐẶT
 1. Nhấp đúp vào file KonMenu-Setup, chọn nơi cài rồi bấm "Cài đặt".
 2. Bấm "Mở KonMenu".
 3. Lần đầu mở, KonMenu hỏi thư mục data (nhân vật, đồng hồ, icon, giọng nói).
-   Nếu chưa có, bấm "Trang tải tài nguyên", tải bộ K-ON! về và giải nén ra.
+   Nếu chưa có, bấm "Trang tải tài nguyên" (hoặc tải tại:
+   https://drive.google.com/drive/folders/1uLDx1eqEPVoQiN1UJSK5XmsZh_AsP-pm?usp=drive_link),
+   tải bộ K-ON! về và giải nén ra.
 4. Bấm "Chọn thư mục data" rồi chọn thư mục vừa giải nén. KonMenu báo đã nhận
    tài nguyên là dùng được.
 
@@ -33,7 +35,9 @@ ENGLISH
 =======
 1. Run KonMenu-Setup, choose a folder, click Install, then Open KonMenu.
 2. On first start KonMenu asks for the K-ON! data folder. If you do not have it,
-   open the resource download page from the app, then download and unpack it.
+   open the resource download page from the app (or download from:
+   https://drive.google.com/drive/folders/1uLDx1eqEPVoQiN1UJSK5XmsZh_AsP-pm?usp=drive_link),
+   then download and unpack it.
 3. Choose the unpacked folder. It must hold app, cursor, icon, voice and
    KonMenu.idx. Keep it in one place; if you move it, choose it again.
 
