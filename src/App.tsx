@@ -16,12 +16,12 @@ import {
   Image as ImageIcon,
   Minus,
   MousePointer2,
+  Power,
   RefreshCw,
   RotateCcw,
   Search,
   Settings,
   Smile,
-  Volume2,
   X,
 } from "lucide-react";
 import {
@@ -164,6 +164,7 @@ export default function App() {
   );
   // Set when the first scan finds no data folder, cleared by "Start"
   const [setupOpen, setSetupOpen] = useState(false);
+  const [autostart, setAutostart] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [confirmState, setConfirmState] = useState<ConfirmState | null>(null);
   const [resettingAll, setResettingAll] = useState(false);
@@ -304,8 +305,10 @@ export default function App() {
       );
     }, 1000);
     const procTimer = setInterval(refreshRunning, 500);
-    // The data folder may be moved or deleted while KonMenu stays open
+    refreshAutostart();
+    // While KonMenu stays open, Task Manager may turn autostart off and the data folder may be moved or deleted
     const onFocus = async () => {
+      refreshAutostart();
       const list = await invoke<AssetList>("scan_assets").catch(() => null);
       if (list && !list.valid) {
         setAssets(list);
@@ -319,6 +322,24 @@ export default function App() {
       window.removeEventListener("focus", onFocus);
     };
   }, []);
+
+  const refreshAutostart = () => invoke<boolean>("get_autostart").then(setAutostart).catch(() => {});
+
+  const toggleAutostart = async () => {
+    const on = !autostart;
+    playSe(on ? "click" : "back");
+    try {
+      await invoke("set_autostart", { on });
+      setAutostart(on);
+      showToast(
+        on
+          ? vi ? "KonMenu sẽ tự mở khi bật máy" : "KonMenu will open when Windows starts"
+          : vi ? "Đã tắt tự mở khi bật máy" : "KonMenu will no longer open with Windows"
+      );
+    } catch (e) {
+      showToast(String(e), 6000);
+    }
+  };
 
   const saveCfg = async (next: AppConfig) => {
     setCfg(next);
@@ -690,8 +711,8 @@ export default function App() {
                   <h2 className="text-xl font-bold">{vi ? "Nhân vật trên màn hình" : "Desktop Mascots"}</h2>
                   <p className="text-xs text-[var(--kon-muted)] mt-0.5">
                     {vi
-                      ? "Bật hoặc tắt trực tiếp 5 thành viên CLB & Bàn trà trên màn hình"
-                      : "Toggle the 5 band members & Tea Table directly on your desktop"}
+                      ? "Gạt công tắc để hiện hoặc ẩn từng nhân vật. Mở bàn trà thì các bạn đang ẩn sẽ ngồi vào bàn."
+                      : "Use the switches to show or hide each character. With the tea table open, hidden members sit at it."}
                   </p>
                 </div>
                 <div className="flex items-center gap-3 px-3.5 py-2 rounded-2xl bg-[var(--kon-surface)]/95 border border-[var(--kon-border)] shadow-xs">
@@ -790,8 +811,8 @@ export default function App() {
                 </h2>
                 <p className="text-xs text-[var(--kon-muted)] mt-0.5">
                   {vi
-                    ? "Khởi chạy hoặc tắt từng mẫu đồng hồ trong app\\"
-                    : "Launch or stop any KonClock style in app\\"}
+                    ? "Gạt công tắc để hiện đồng hồ bạn thích, gạt lại để tắt. Mỗi lần chỉ hiện một mẫu."
+                    : "Use a switch to show the clock you like, and again to hide it. Only one shows at a time."}
                 </p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
@@ -829,8 +850,8 @@ export default function App() {
                 </h2>
                 <p className="text-xs text-[var(--kon-muted)] mt-0.5">
                   {vi
-                    ? "Bật/tắt KonDaily.exe (lịch ngày) và KonMonthly.exe (lịch tháng)"
-                    : "Toggle KonDaily.exe and KonMonthly.exe"}
+                    ? "Gạt công tắc để hiện lịch ngày hoặc lịch tháng trên màn hình, gạt lại để tắt."
+                    : "Use the switches to show the daily or monthly calendar on your desktop, and again to hide it."}
                 </p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -867,7 +888,7 @@ export default function App() {
               </div>
               {assets?.holidays && (
                 <div className="rounded-2xl bg-[var(--kon-surface)] border border-[var(--kon-border)] p-4">
-                  <div className="text-xs font-bold mb-2">app\holidays.txt</div>
+                  <div className="text-xs font-bold mb-2">{vi ? "Ngày lễ trong lịch" : "Calendar holidays"}</div>
                   <pre className="text-xs font-mono text-[var(--kon-muted)] whitespace-pre-wrap max-h-48 overflow-y-auto kon-scroll">
                     {assets.holidays}
                   </pre>
@@ -882,12 +903,12 @@ export default function App() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 className="text-xl font-bold">
-                    {vi ? "Hình nền K-ON! (40 bộ từ KonMenu.idx)" : "Wallpapers (40 from KonMenu.idx)"}
+                    {vi ? "Hình nền K-ON! (40 hình)" : "K-ON! Wallpapers (40)"}
                   </h2>
                   <p className="text-xs text-[var(--kon-muted)] mt-0.5">
                     {vi
-                      ? "Giải nén trực tiếp từ KonMenu.idx (không sửa file gốc)"
-                      : "Decoded directly from KonMenu.idx without modifying original files"}
+                      ? "Chọn một hình bên dưới rồi bấm Đặt làm hình nền. Bấm Nền cũ để trả lại hình nền trước đó."
+                      : "Pick a picture below, then click Set Wallpaper. Click Restore to get your previous wallpaper back."}
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -1062,8 +1083,8 @@ export default function App() {
                   </h2>
                   <p className="text-xs text-[var(--kon-muted)] mt-0.5">
                     {vi
-                      ? "Áp dụng Arrow / Wait / AppStarting từ cursor\\ — tự lưu con trỏ gốc của bạn để khôi phục"
-                      : "Apply Arrow / Wait / AppStarting from cursor\\ — auto-backs up your original cursor"}
+                      ? "Bấm Áp dụng ở bộ bạn thích. Muốn trả lại như cũ, bấm Khôi phục con trỏ gốc."
+                      : "Click Apply on the set you like. To go back, click Restore Original."}
                   </p>
                 </div>
                 <button
@@ -1131,8 +1152,8 @@ export default function App() {
                     </h2>
                     <p className="text-xs text-[var(--kon-muted)] mt-0.5">
                       {vi
-                        ? "Chọn 1 icon bên dưới để gắn cho This PC, Tất cả thư mục hoặc Thùng rác"
-                        : "Select an icon below to assign to This PC, All Folders, or Recycle Bin"}
+                        ? "Chọn một icon bên dưới, chọn mục cần đổi, rồi bấm Áp dụng."
+                        : "Pick an icon below, choose what to change, then click Apply."}
                     </p>
                   </div>
                   <div className="flex items-center gap-2 flex-wrap">
@@ -1305,8 +1326,8 @@ export default function App() {
                     </div>
                     <p className="text-xs text-[var(--kon-muted)] mt-0.5">
                       {vi
-                        ? "Chỉ hiển thị ứng dụng & game đã cài (đã lọc bỏ hoàn toàn ứng dụng hệ thống Windows). Lưu sẵn icon gốc để Reset bất cứ lúc nào."
-                        : "Shows installed user apps & games only (Windows system apps excluded). Original icons are backed up for 1-click Reset."}
+                        ? "Chọn một icon ở trên, rồi bấm Áp dụng ở ứng dụng bạn muốn đổi. Bấm Reset để trả lại icon gốc."
+                        : "Pick an icon above, then click Apply next to an app. Click Reset to get its original icon back."}
                     </p>
                   </div>
 
@@ -1515,8 +1536,8 @@ export default function App() {
                 <h2 className="text-xl font-bold">{vi ? "Cài đặt" : "Settings"}</h2>
                 <p className="text-xs text-[var(--kon-muted)] mt-0.5">
                   {vi
-                    ? "Thư mục data, màu chủ đề và khôi phục mặc định Windows"
-                    : "Data folder, accent theme and restoring Windows defaults"}
+                    ? "Đổi thư mục data, màu và âm thanh của KonMenu. Trước khi xóa app, hãy bấm Khôi phục tất cả."
+                    : "Change the data folder, color and sound of KonMenu. Before removing the app, use Restore All."}
                 </p>
               </div>
 
@@ -1524,16 +1545,32 @@ export default function App() {
                 <div className="min-w-0">
                   <div className="text-xs font-bold">{vi ? "Thư mục data" : "Data folder"}</div>
                   <div className="text-xs font-mono text-[var(--kon-muted)] break-all mt-1">{assets?.data_dir}</div>
+                  <div className="text-xs text-[var(--kon-muted)] leading-relaxed mt-1.5">
+                    {vi
+                      ? "Thư mục đúng có app, cursor, icon, voice và file KonMenu.idx. Nếu tải nhầm bộ khác, hãy tải lại từ trang gốc."
+                      : "The right folder has app, cursor, icon, voice and the file KonMenu.idx. If you got a different pack, download it again from the original page."}
+                  </div>
                 </div>
-                <button
-                  onClick={() => {
-                    playSe("page");
-                    setSetupOpen(true);
-                  }}
-                  className="shrink-0 text-xs font-semibold px-3.5 py-2 rounded-xl border border-[var(--kon-border)] bg-[var(--kon-bg)] hover:border-[var(--kon-accent)] cursor-pointer transition"
-                >
-                  {vi ? "Đổi thư mục" : "Change folder"}
-                </button>
+                <div className="shrink-0 flex flex-col gap-2">
+                  <button
+                    onClick={() => {
+                      playSe("page");
+                      setSetupOpen(true);
+                    }}
+                    className="shrink-0 text-xs font-semibold px-3.5 py-2 rounded-xl border border-[var(--kon-border)] bg-[var(--kon-bg)] hover:border-[var(--kon-accent)] cursor-pointer transition"
+                  >
+                    {vi ? "Đổi thư mục" : "Change folder"}
+                  </button>
+                  <button
+                    onClick={() => {
+                      playSe("click");
+                      invoke("open_resource_page").catch((e) => showToast(String(e), 6000));
+                    }}
+                    className="shrink-0 text-xs font-semibold px-3.5 py-2 rounded-xl border border-[var(--kon-border)] bg-[var(--kon-bg)] hover:border-[var(--kon-accent)] cursor-pointer transition"
+                  >
+                    {vi ? "Trang tải gốc" : "Original download page"}
+                  </button>
+                </div>
               </div>
 
               <div className="rounded-2xl bg-[var(--kon-surface)] border border-[var(--kon-border)] p-4 space-y-3">
@@ -1571,10 +1608,10 @@ export default function App() {
               <div className="rounded-2xl bg-[var(--kon-surface)] border border-[var(--kon-border)] p-4 flex items-center justify-between">
                 <div>
                   <div className="text-xs font-bold">
-                    {vi ? "Âm thanh bấm nút gốc (se_click.wav)" : "Original UI click sound (se_click.wav)"}
+                    {vi ? "Âm thanh khi bấm nút" : "Button click sound"}
                   </div>
                   <div className="text-xs text-[var(--kon-muted)]">
-                    {vi ? "Trích từ KonMenu.idx khi thao tác" : "Extracted from KonMenu.idx"}
+                    {vi ? "Bật để nghe tiếng K-ON! khi bấm nút trong app" : "Turn on to hear K-ON! sounds when you click buttons in the app"}
                   </div>
                 </div>
                 <Toggle
@@ -1661,13 +1698,17 @@ export default function App() {
             </span>
           </button>
 
-          <div className="flex items-center gap-2">
-            <Volume2 size={16} className="text-[var(--kon-muted)]" />
-            <span className="text-xs font-medium">{vi ? "Âm thanh nút bấm" : "UI Sound"}</span>
-            <Toggle
-              checked={cfg.ui_sound}
-              onChange={() => saveCfg({ ...cfg, ui_sound: !cfg.ui_sound })}
-            />
+          <div
+            className="flex items-center gap-2"
+            title={
+              vi
+                ? "KonMenu tự mở và nằm sẵn ở khay cạnh đồng hồ. Cần bật để nghe giọng chào lúc mở máy."
+                : "KonMenu opens by itself in the tray. Keep this on to hear the voice when Windows starts."
+            }
+          >
+            <Power size={16} className="text-[var(--kon-muted)]" />
+            <span className="text-xs font-medium">{vi ? "Tự mở khi bật máy" : "Open with Windows"}</span>
+            <Toggle checked={autostart} onChange={toggleAutostart} />
           </div>
         </div>
 

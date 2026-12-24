@@ -1,4 +1,5 @@
 mod app_icons;
+mod autostart;
 mod folder_icons;
 mod idx;
 mod notify;
@@ -768,6 +769,16 @@ async fn choose_data_dir(state: State<'_, AppState>, path: String) -> Result<(),
 }
 
 #[tauri::command]
+fn get_autostart() -> bool {
+    autostart::is_on()
+}
+
+#[tauri::command]
+fn set_autostart(on: bool) -> Result<(), String> {
+    autostart::set(on)
+}
+
+#[tauri::command]
 fn open_resource_page() -> Result<(), String> {
     win::open_web_page(RESOURCE_PAGE)
 }
@@ -991,6 +1002,7 @@ pub fn run() {
                 }
                 notify::set_voices(Path::new(&cfg.data_dir), &cfg.app_voices);
             }
+            autostart::repair();
             notify::start_watcher();
             let handle = app.handle().clone();
             shutdown::start(move || {
@@ -1101,6 +1113,8 @@ pub fn run() {
             pick_folder,
             choose_data_dir,
             open_resource_page,
+            get_autostart,
+            set_autostart,
             get_folder_icon,
             list_folder_icons,
             apply_folder_icon,

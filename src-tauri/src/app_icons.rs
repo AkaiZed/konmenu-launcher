@@ -863,7 +863,7 @@ fn load_uninstall_metadata() -> Vec<UninstallMeta> {
     out
 }
 
-fn shell_folder(csidl: i32) -> Option<PathBuf> {
+pub fn shell_folder(csidl: i32) -> Option<PathBuf> {
     unsafe {
         let mut buf = [0u16; 260];
         if SHGetFolderPathW(std::ptr::null_mut(), csidl, std::ptr::null_mut(), 0, buf.as_mut_ptr()) == 0 {

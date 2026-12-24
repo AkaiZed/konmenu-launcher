@@ -22,7 +22,8 @@ NẾU GẶP TRỤC TRẶC
   báo và mở trang tải của Microsoft giúp bạn.
 - Bấm X thì app thu xuống khay cạnh đồng hồ. Muốn thoát hẳn, bấm chuột phải
   vào icon ở khay, chọn "Thoát KonMenu".
-- Muốn nghe giọng lúc mở máy: khi cài, đánh dấu ô "Tự mở cùng Windows".
+- Muốn nghe giọng lúc mở máy: bật "Tự mở khi bật máy" ở
+  góc dưới bên trái app.
 
 TRƯỚC KHI XÓA APP
 Vào Settings, bấm "Khôi phục tất cả", rồi thoát KonMenu ở khay. Nếu bỏ qua,

@@ -25,7 +25,8 @@
 | Cursors | Áp dụng bộ con trỏ chuột |
 | Icons | Đổi icon hệ thống, icon chung cho mọi thư mục, icon riêng cho thư mục tự chọn và icon ứng dụng đã cài; mỗi mục có nút Reset |
 | Voices | Nghe thử, gán giọng nói cho âm thanh hệ thống và thông báo của từng ứng dụng |
-| Settings | Màu chủ đề, khôi phục mặc định Windows |
+| Thanh dưới | Tự mở khi bật máy, bật / tắt tất cả nhân vật |
+| Settings | Thư mục data, màu chủ đề, âm thanh nút bấm, khôi phục mặc định Windows |
 
 ### Cài đặt
 
@@ -60,6 +61,7 @@ Hãy giữ thư mục này ở yên một chỗ. Nếu dời đi, KonMenu sẽ h
 - Preview and apply wallpapers and cursor sets
 - Replace system icons, the general icon of every folder, the icon of a single folder you choose, and the icons of installed apps, each with its own Reset
 - Preview voices and assign them to system sounds or per-app notifications
+- Open KonMenu in the tray when Windows starts
 - Restore all Windows defaults from one button
 
 ### Setup

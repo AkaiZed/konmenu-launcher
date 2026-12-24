@@ -171,12 +171,12 @@ export function VoicesTab({
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
           <h2 className="text-xl font-bold">
-            {vi ? `Giọng nói nhân vật (${voices.length} file .wav)` : `Character Voices (${voices.length} .wav files)`}
+            {vi ? `Giọng nói nhân vật (${voices.length} giọng)` : `Character Voices (${voices.length})`}
           </h2>
           <p className="text-xs text-[var(--kon-muted)] mt-0.5">
             {vi
-              ? "Bấm ▶ để nghe trực tiếp hoặc gắn vào sự kiện âm thanh Windows"
-              : "Click ▶ to play or assign to a Windows system sound event"}
+              ? "Bấm ▶ để nghe thử. Chọn âm thanh cần đổi ở ô bên phải, rồi bấm Gán."
+              : "Click ▶ to listen. Choose a sound in the box on the right, then click Set on a voice."}
           </p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
