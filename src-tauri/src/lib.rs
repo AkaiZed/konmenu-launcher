@@ -43,7 +43,7 @@ pub struct AppConfig {
 }
 
 /// Where the K-ON! pack this launcher is made for can be downloaded (also linked in the README)
-const RESOURCE_PAGE: &str = "https://foreverkon.wordpress.com/k-on-apps/";
+const RESOURCE_PAGE: &str = "https://drive.google.com/drive/folders/1uLDx1eqEPVoQiN1UJSK5XmsZh_AsP-pm?usp=drive_link";
 
 /// A usable K-ON! folder has the programs in `app/` and the picture/sound archive
 fn is_data_dir(dir: &Path) -> bool {
