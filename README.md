@@ -29,13 +29,9 @@
 
 ### Cài đặt
 
-1. **Cài đặt KonMenu Launcher:**
-   Tải **`KonMenu-Setup-0.1.0.exe`** tại mục [Releases](https://github.com/AkaiZed/konmenu-launcher/releases/latest) và chạy file cài đặt, chọn thư mục muốn cài rồi bấm **Cài đặt**.
-   *(Nếu Windows hiện cảnh báo "Windows protected your PC", bấm **More info** → **Run anyway**.)*
-2. **Tải bộ tài nguyên K-ON! (bắt buộc để app hoạt động):**
-   Mở link [Google Drive](https://drive.google.com/drive/folders/1uLDx1eqEPVoQiN1UJSK5XmsZh_AsP-pm?usp=drive_link) *(hoặc bấm nút **Trang tải tài nguyên** ngay trong app)*, tải bộ tài nguyên về và giải nén ra một thư mục cố định.
-3. **Chọn thư mục tài nguyên trong app:**
-   Mở **KonMenu** → ở màn hình đầu tiên, bấm **Chọn thư mục data** → chọn thư mục vừa giải nén ở Bước 2. App kiểm tra đủ file và báo sẵn sàng là dùng được ngay.
+1. Tải **`KonMenu-Setup-0.1.0.exe`** ở mục [Releases](https://github.com/AkaiZed/konmenu-launcher/releases/latest), mở lên và chọn nơi cài.
+2. Tải bộ K-ON! Desktop Accessory (xem [Credits](#credits)) rồi giải nén ra một thư mục cố định.
+3. Mở KonMenu. Lần đầu, app hỏi thư mục data: chọn thư mục vừa giải nén. App kiểm tra đủ file rồi báo đã dùng được.
 
 Thư mục data đúng có dạng:
 
@@ -68,13 +64,9 @@ Hãy giữ thư mục này ở yên một chỗ. Nếu dời đi, KonMenu sẽ h
 
 ### Setup
 
-1. **Install KonMenu Launcher:**
-   Download **`KonMenu-Setup-0.1.0.exe`** from [Releases](https://github.com/AkaiZed/konmenu-launcher/releases/latest), run it, choose where to install, and click **Install**.
-   *(If Windows shows "Windows protected your PC", click **More info** → **Run anyway**.)*
-2. **Download the K-ON! resource pack (required):**
-   Open [Google Drive](https://drive.google.com/drive/folders/1uLDx1eqEPVoQiN1UJSK5XmsZh_AsP-pm?usp=drive_link) *(or click **Resource download page** inside the app)*, download the pack, and unpack it to a permanent folder.
-3. **Select the data folder in the app:**
-   Open **KonMenu** → on the first screen, click **Choose data folder** → select the folder you unpacked in Step 2. Once KonMenu verifies the files, it is ready to use.
+1. Download **`KonMenu-Setup-0.1.0.exe`** from [Releases](https://github.com/AkaiZed/konmenu-launcher/releases/latest), run it and choose where to install.
+2. Download the K-ON! Desktop Accessory pack (see [Credits](#credits)) and unpack it to a permanent folder.
+3. Open KonMenu. On first start it asks for the data folder: choose the one you unpacked, with the layout shown above. KonMenu checks the files and tells you when it is ready.
 
 The original 2009 programs have Japanese right-click menus, which may look garbled on a non-Japanese Windows. The original tea table also adds its own tray icon, and the member animation switch only works after running `scripts/patch_mascot_table.py`.
 
